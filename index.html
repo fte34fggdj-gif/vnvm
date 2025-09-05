@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Neon Shop</title>
+    <meta name="description" content="Neon Shop Admin Dashboard - Manage orders, products and settings">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1 class="neon-text">NEON SHOP ADMIN</h1>
+            </div>
+            <div class="nav-links" id="nav-links" style="display: none;">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#orders" class="nav-link">Orders</a>
+                <a href="#products" class="nav-link">Products</a>
+                <a href="#settings" class="nav-link">Settings</a>
+                <button id="logout-btn" class="logout-button">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section id="login-section" class="login-section">
+        <div class="container">
+            <div class="login-container">
+                <h2 class="section-title neon-text">Admin Login</h2>
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" id="username" name="username" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" id="password" name="password" class="form-input" required>
+                    </div>
+                    
+                    <button type="submit" class="submit-button neon-button">
+                        <span>Login</span>
+                    </button>
+                </form>
+                <div id="login-error" class="error-message"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard-section" class="dashboard-section" style="display: none;">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2 class="section-title neon-text">Admin Dashboard</h2>
+                <div class="header-actions">
+                    <button id="refresh-data" class="refresh-button neon-button">
+                        <span>Refresh Data</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <h3 class="stat-number" id="total-orders">0</h3>
+                    <p class="stat-label">Total Orders</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <h3 class="stat-number" id="today-orders">0</h3>
+                    <p class="stat-label">Today's Orders</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <h3 class="stat-number" id="pending-orders">0</h3>
+                    <p class="stat-label">Pending Orders</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <h3 class="stat-number" id="total-sales">$0</h3>
+                    <p class="stat-label">Total Sales</p>
+                </div>
+            </div>
+
+            <!-- Orders Management -->
+            <div class="management-section">
+                <div class="section-header">
+                    <h3 class="section-title">Recent Orders</h3>
+                    <div class="section-actions">
+                        <select id="order-filter" class="filter-select">
+                            <option value="all">All Orders</option>
+                            <option value="pending">Pending</option>
+                            <option value="processed">Processed</option>
+                        </select>
+                        <button id="export-orders" class="action-button">Export Orders</button>
+                    </div>
+                </div>
+                
+                <div class="orders-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-tbody">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="no-orders" class="no-data" style="display: none;">
+                    <div class="no-data-icon">📦</div>
+                    <h3>No orders found</h3>
+                    <p>Orders from the products website will appear here.</p>
+                </div>
+            </div>
+
+            <!-- Products Management -->
+            <div class="management-section">
+                <div class="section-header">
+                    <h3 class="section-title">Product Management</h3>
+                    <div class="section-actions">
+                        <button id="add-product" class="action-button primary">Add Product</button>
+                    </div>
+                </div>
+                
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be loaded here -->
+                </div>
+                
+                <div id="no-products" class="no-data" style="display: none;">
+                    <div class="no-data-icon">📱</div>
+                    <h3>No products found</h3>
+                    <p>Add products to manage your inventory.</p>
+                </div>
+            </div>
+
+            <!-- Settings Management -->
+            <div class="management-section">
+                <div class="section-header">
+                    <h3 class="section-title">Settings</h3>
+                </div>
+                
+                <div class="settings-grid">
+                    <div class="setting-card">
+                        <div class="setting-icon">📱</div>
+                        <h4 class="setting-title">WhatsApp Configuration</h4>
+                        <p class="setting-description">Configure the WhatsApp number for order notifications</p>
+                        
+                        <div class="form-group">
+                            <label for="whatsapp-number" class="form-label">WhatsApp Number (with country code)</label>
+                            <input type="tel" id="whatsapp-number" class="form-input" placeholder="e.g., 201066883114">
+                            <small class="form-help">Enter number without + sign (e.g., 201066883114 for +20 106 688 3114)</small>
+                        </div>
+                        
+                        <button id="save-whatsapp" class="action-button primary">Save WhatsApp Number</button>
+                    </div>
+                    
+                    <div class="setting-card">
+                        <div class="setting-icon">🏪</div>
+                        <h4 class="setting-title">Shop Information</h4>
+                        <p class="setting-description">Configure your shop details</p>
+                        
+                        <div class="form-group">
+                            <label for="shop-name" class="form-label">Shop Name</label>
+                            <input type="text" id="shop-name" class="form-input" placeholder="Neon Shop">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="shop-email" class="form-label">Contact Email</label>
+                            <input type="email" id="shop-email" class="form-input" placeholder="contact@neonshop.com">
+                        </div>
+                        
+                        <button id="save-shop-info" class="action-button primary">Save Shop Info</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Details Modal -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 class="modal-title">Order Details</h3>
+                <button class="modal-close" onclick="closeModal('order-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="order-details">
+                <!-- Order details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button id="send-whatsapp" class="modal-button primary">Send to WhatsApp</button>
+                <button id="mark-processed" class="modal-button">Mark as Processed</button>
+                <button onclick="closeModal('order-modal')" class="modal-button secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="product-modal-title">Add Product</h3>
+                <button class="modal-close" onclick="closeModal('product-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="product-form">
+                    <div class="form-group">
+                        <label for="product-name" class="form-label">Product Name</label>
+                        <input type="text" id="product-name" name="name" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product-price" class="form-label">Price ($)</label>
+                        <input type="number" id="product-price" name="price" class="form-input" min="0" step="0.01" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product-image" class="form-label">Image URL</label>
+                        <input type="url" id="product-image" name="image" class="form-input" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button id="save-product" class="modal-button primary">Save Product</button>
+                <button onclick="closeModal('product-modal')" class="modal-button secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text neon-glow">Made by Omar Mohamed Said</p>
+        </div>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>
